@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: assetflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: assetflow
+      POSTGRES_PASSWORD: assetflow
+      POSTGRES_DB: assetflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - assetflow_pgdata:/var/lib/postgresql/data
+
+  # backend and frontend services are added in Phase 3 / Phase 5 once the
+  # respective Dockerfiles exist, to keep this file honest about what's runnable today.
+
+volumes:
+  assetflow_pgdata:
